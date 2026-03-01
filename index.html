@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free AI Tools | openclawdemy.com</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        :root { --bg-primary: #050507; --bg-card: #0c0c0f; --border: #18181b; --accent: #ff6b35; --text: #fafafa; --text-muted: #71717a; }
+        body { background: var(--bg-primary); color: var(--text); background-image: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(255,107,53,0.1), transparent); }
+        .glow-text { background: linear-gradient(135deg, #ff6b35, #f97316, #fbbf24); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .glow-link { color: #ff6b35; text-shadow: 0 0 20px rgba(255,107,53,0.5); animation: glow 2s ease-in-out infinite alternate; }
+        @keyframes glow { from { text-shadow: 0 0 10px rgba(255,107,53,0.3); } to { text-shadow: 0 0 25px rgba(255,107,53,0.7), 0 0 10px rgba(249,115,22,0.5); } }
+        .tool-card { background: var(--bg-card); border: 1px solid var(--border); transition: all 0.25s; }
+        .tool-card:hover { border-color: rgba(255,107,53,0.4); transform: translateY(-2px); }
+        .category-btn { background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted); font-size: 12px; }
+        .category-btn:hover { color: var(--text); border-color: #3f3f46; }
+        .category-btn.active { background: linear-gradient(135deg, #ff6b35, #f97316); border-color: transparent; color: white; font-weight: 600; }
+        .logo-container { width: 36px; height: 36px; border-radius: 8px; background: linear-gradient(135deg, #18181b, #0c0c0f); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #ff6b35; flex-shrink: 0; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <header class="pt-12 pb-8 px-4 text-center">
+        <div class="inline-flex items-center gap-2 bg-orange-500/10 border border-orange-500/20 px-3 py-1.5 rounded-full mb-6">
+            <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+            <span class="text-xs font-medium text-orange-300">Verified & Working</span>
+        </div>
+        
+        <h1 class="text-4xl md:text-6xl font-bold mb-2">
+            <span class="glow-text">Free AI Tools</span>
+        </h1>
+        
+        <a href="https://www.openclawdemy.com" target="_blank" class="inline-block text-2xl md:text-3xl font-bold glow-link hover:no-underline mb-6">
+            openclawdemy.com
+        </a>
+        
+        <p class="text-zinc-400 mb-6 max-w-xl mx-auto">Discover the best free AI tools available right now. Verified and tested for your convenience.</p>
+        
+        <input type="text" id="search" placeholder="Search tools..." class="w-full max-w-md bg-[#0c0c0f] border border-[#18181b] rounded-xl px-4 py-3 text-white placeholder-zinc-500 focus:border-orange-500 focus:outline-none" oninput="filterTools()">
+        
+        <div class="mt-4 text-sm text-zinc-500"><strong class="text-white" id="tool-count">0</strong> verified tools</div>
+    </header>
+
+    <div class="sticky top-0 z-30 px-4 py-2" style="background:rgba(5,5,7,0.95);backdrop-filter:blur(20px);border-bottom:1px solid #18181b">
+        <div class="max-w-7xl mx-auto flex gap-2 overflow-x-auto" id="categories"></div>
+    </div>
+
+    <main class="flex-1 px-4 py-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3" id="tools-grid"></div>
+    </main>
+
+    <footer class="px-4 py-8 border-t border-[#18181b]">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="text-zinc-500 text-sm">
+                    Made with 🦞 for the AI community
+                </div>
+                <div class="flex items-center gap-6 text-sm">
+                    <a href="https://www.openclawdemy.com/terms.html" target="_blank" class="text-zinc-400 hover:text-orange-400 transition-colors">Terms</a>
+                    <a href="https://www.openclawdemy.com/privacy.html" target="_blank" class="text-zinc-400 hover:text-orange-400 transition-colors">Privacy</a>
+                    <a href="https://www.openclawdemy.com/cookies.html" target="_blank" class="text-zinc-400 hover:text-orange-400 transition-colors">Cookies</a>
+                    <a href="https://www.openclawdemy.com/about.html" target="_blank" class="text-zinc-400 hover:text-orange-400 transition-colors">About</a>
+                    <a href="https://www.openclawdemy.com/contact.html" target="_blank" class="text-zinc-400 hover:text-orange-400 transition-colors">Contact</a>
+                </div>
+                <div class="text-zinc-600 text-xs">
+                    © 2026 openclawdemy.com
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    const tools = [
+    {name:"Runway ML",url:"https://runwayml.com",cat:"video"},
+    {name:"Pika",url:"https://pika.art",cat:"video"},
+    {name:"Luma AI",url:"https://lumalabs.ai",cat:"video"},
+    {name:"Leonardo AI",url:"https://leonardo.ai",cat:"image"},
+    {name:"Fliki",url:"https://fliki.ai",cat:"video"},
+    {name:"Invideo",url:"https://invideo.io",cat:"video"},
+    {name:"Lumen5",url:"https://lumen5.com",cat:"video"},
+    {name:"Genmo",url:"https://genmo.ai",cat:"video"},
+    {name:"Synthesia",url:"https://synthesia.io",cat:"avatar"},
+    {name:"HeyGen",url:"https://heygen.com",cat:"avatar"},
+    {name:"D-ID",url:"https://d-id.com",cat:"avatar"},
+    {name:"HourOne",url:"https://hourone.ai",cat:"avatar"},
+    {name:"Kaiber",url:"https://kaiber.ai",cat:"video"},
+    {name:"Vidnoz",url:"https://vidnoz.com",cat:"video"},
+    {name:"CapCut",url:"https://www.capcut.com",cat:"video"},
+    {name:"Clipchamp",url:"https://clipchamp.com",cat:"video"},
+    {name:"Veed",url:"https://www.veed.io",cat:"video"},
+    {name:"DaVinci Resolve",url:"https://www.blackmagicdesign.com/products/davinciresolve",cat:"video"},
+    {name:"Midjourney",url:"https://www.midjourney.com",cat:"image"},
+    {name:"Stable Diffusion WebUI",url:"https://stable-diffusion-webgui.automatic1111.net",cat:"image"},
+    {name:"Civitai",url:"https://civitai.com",cat:"image"},
+    {name:"DALL-E 3",url:"https://openai.com/dall-e-3",cat:"image"},
+    {name:"Bing Image Creator",url:"https://www.bing.com/create",cat:"image"},
+    {name:"Adobe Firefly",url:"https://firefly.adobe.com",cat:"image"},
+    {name:"Microsoft Designer",url:"https://designer.microsoft.com",cat:"image"},
+    {name:"Craiyon",url:"https://www.craiyon.com",cat:"image"},
+    {name:"Stable Horde",url:"https://stablehorde.net",cat:"image"},
+    {name:"DiffusionBee",url:"https://diffusionbee.com",cat:"image"},
+    {name:"Lexica",url:"https://lexica.art",cat:"image"},
+    {name:"Cleanup Pictures",url:"https://cleanup.pictures",cat:"image"},
+    {name:"Remove.bg",url:"https://www.remove.bg",cat:"image"},
+    {name:"Waifu2x",url:"https://waifu2x.net",cat:"image"},
+    {name:"LetsEnhance",url:"https://letsenhance.io",cat:"image"},
+    {name:"ElevenLabs",url:"https://elevenlabs.io",cat:"audio"},
+    {name:"Murf AI",url:"https://murf.ai",cat:"audio"},
+    {name:"WellSaid Labs",url:"https://wellsaidlabs.com",cat:"audio"},
+    {name:"Speechify",url:"https://speechify.com",cat:"audio"},
+    {name:"Coqui",url:"https://coqui.ai",cat:"audio"},
+    {name:"PlayHT",url:"https://play.ht",cat:"audio"},
+    {name:"Lovo",url:"https://lovo.ai",cat:"audio"},
+    {name:"Voicemod",url:"https://voicemod.net",cat:"audio"},
+    {name:"Uberduck",url:"https://uberduck.ai",cat:"audio"},
+    {name:"Krisp",url:"https://krisp.ai",cat:"audio"},
+    {name:"Lalal AI",url:"https://lalal.ai",cat:"audio"},
+    {name:"Descript",url:"https://descript.com",cat:"audio"},
+    {name:"Otter.ai",url:"https://otter.ai",cat:"audio"},
+    {name:"Fireflies",url:"https://fireflies.ai",cat:"audio"},
+    {name:"AIVA",url:"https://aiva.ai",cat:"music"},
+    {name:"Soundraw",url:"https://soundraw.io",cat:"music"},
+    {name:"Boomy",url:"https://boomy.com",cat:"music"},
+    {name:"Mubert",url:"https://mubert.com",cat:"music"},
+    {name:"Suno",url:"https://suno.ai",cat:"music"},
+    {name:"Udio",url:"https://udio.com",cat:"music"},
+    {name:"BandLab",url:"https://bandlab.com",cat:"music"},
+    {name:"Audacity",url:"https://audacityteam.org",cat:"music"},
+    {name:"ChatGPT",url:"https://chat.openai.com",cat:"chatbot"},
+    {name:"Claude",url:"https://claude.ai",cat:"chatbot"},
+    {name:"Gemini",url:"https://gemini.google.com",cat:"chatbot"},
+    {name:"Perplexity",url:"https://www.perplexity.ai",cat:"chatbot"},
+    {name:"Copilot",url:"https://copilot.microsoft.com",cat:"chatbot"},
+    {name:"Mistral",url:"https://chat.mistral.ai",cat:"chatbot"},
+    {name:"Meta AI",url:"https://meta.ai",cat:"chatbot"},
+    {name:"Pi AI",url:"https://pi.ai",cat:"chatbot"},
+    {name:"Character AI",url:"https://character.ai",cat:"chatbot"},
+    {name:"Poe",url:"https://poe.com",cat:"chatbot"},
+    {name:"HuggingChat",url:"https://huggingface.co/chat",cat:"chatbot"},
+    {name:"Codeium",url:"https://codeium.com",cat:"coding"},
+    {name:"Tabnine",url:"https://tabnine.com",cat:"coding"},
+    {name:"GitHub Copilot",url:"https://github.com/features/copilot",cat:"coding"},
+    {name:"Amazon CodeWhisperer",url:"https://aws.amazon.com/codewhisperer",cat:"coding"},
+    {name:"Cursor",url:"https://cursor.sh",cat:"coding"},
+    {name:"Replit",url:"https://replit.com",cat:"coding"},
+    {name:"Mutable AI",url:"https://mutable.ai",cat:"coding"},
+    {name:"Mintlify",url:"https://mintlify.com",cat:"coding"},
+    {name:"v0",url:"https://v0.dev",cat:"coding"},
+    {name:"Bolt.new",url:"https://bolt.new",cat:"coding"},
+    {name:"QuillBot",url:"https://quillbot.com",cat:"writing"},
+    {name:"Hemingway",url:"https://hemingwayapp.com",cat:"writing"},
+    {name:"Grammarly",url:"https://grammarly.com",cat:"writing"},
+    {name:"Sudowrite",url:"https://sudowrite.com",cat:"writing"},
+    {name:"Jasper",url:"https://www.jasper.ai",cat:"writing"},
+    {name:"Copy.ai",url:"https://copy.ai",cat:"writing"},
+    {name:"Writesonic",url:"https://writesonic.com",cat:"writing"},
+    {name:"Anyword",url:"https://anyword.com",cat:"writing"},
+    {name:"Rytr",url:"https://rytr.me",cat:"writing"},
+    {name:"Consensus",url:"https://consensus.app",cat:"research"},
+    {name:"Elicit",url:"https://elicit.org",cat:"research"},
+    {name:"ChatPDF",url:"https://www.chatpdf.com",cat:"research"},
+    {name:"Tome",url:"https://tome.app",cat:"slides"},
+    {name:"Gamma",url:"https://gamma.app",cat:"slides"},
+    {name:"Canva",url:"https://www.canva.com",cat:"slides"},
+    {name:"Beautiful.ai",url:"https://www.beautiful.ai",cat:"slides"},
+    {name:"Slidesgo",url:"https://slidesgo.com",cat:"slides"},
+    {name:"Hugging Face",url:"https://huggingface.co",cat:"api"},
+    {name:"Cohere",url:"https://cohere.com",cat:"api"},
+    {name:"Replicate",url:"https://replicate.com",cat:"api"},
+    {name:"RunPod",url:"https://runpod.io",cat:"api"},
+    {name:"Paperspace",url:"https://paperspace.com",cat:"api"},
+    {name:"LangChain",url:"https://www.langchain.com",cat:"tools"},
+    {name:"LlamaIndex",url:"https://www.llamaindex.ai",cat:"tools"},
+    {name:"AutoGPT",url:"https://autogpt.net",cat:"tools"},
+    {name:"AgentGPT",url:"https://agentgpt.reworkd.ai",cat:"tools"},
+    {name:"Arcads",url:"https://get.arcads.ai",cat:"video"},
+    {name:"Shorts Generator",url:"https://shortsgenerator.ai",cat:"video"},
+    {name:"Spikes Studio",url:"https://spikes.studio",cat:"video"},
+    {name:"TopView AI",url:"https://topview.ai",cat:"video"},
+    {name:"Haiper",url:"https://haiper.ai",cat:"video"},
+    {name:"Steve AI",url:"https://steve.ai",cat:"video"},
+    {name:"FlexClip",url:"https://www.flexclip.com",cat:"video"},
+    {name:"Kapwing",url:"https://www.kapwing.com",cat:"video"},
+    {name:"Loom",url:"https://www.loom.com",cat:"video"},
+    {name:"Wave Video",url:"https://wave.video",cat:"video"},
+    {name:"Artlist",url:"https://artlist.io",cat:"music"},
+    {name:"Beatoven",url:"https://beatoven.ai",cat:"music"},
+    {name:"Endel",url:"https://endel.io",cat:"music"},
+    {name:"Brain.fm",url:"https://brain.fm",cat:"music"},
+    {name:"FakeYou",url:"https://fakeyou.com",cat:"audio"},
+    {name:"Listnr",url:"https://listnr.tech",cat:"audio"},
+    {name:"Natural Reader",url:"https://www.naturalreaders.com",cat:"audio"},
+    {name:"Dream by Wombo",url:"https://dream.ai",cat:"image"},
+    {name:"Artbreeder",url:"https://www.artbreeder.com",cat:"image"},
+    {name:"NightCafe",url:"https://nightcafe.studio",cat:"image"},
+    {name:"Reface AI",url:"https://heyreface.com",cat:"image"},
+    {name:"DeepSwap",url:"https://deepswap.ai",cat:"image"},
+    {name:"Picrew",url:"https://picrew.me",cat:"image"},
+    {name:"NovelAI",url:"https://novelai.net",cat:"chatbot"},
+    {name:"Replika",url:"https://replika.com",cat:"chatbot"},
+    {name:"Kuki",url:"https://kuki.ai",cat:"chatbot"},
+    {name:"Simplified",url:"https://simplified.com",cat:"writing"},
+    {name:"CopySmith",url:"https://copysmith.ai",cat:"writing"},
+    {name:"WordAI",url:"https://wordai.com",cat:"writing"},
+    {name:"Smodin",url:"https://smodin.io",cat:"writing"},
+    {name:"Writer",url:"https://writer.com",cat:"writing"},
+    {name:"Amazon Q",url:"https://aws.amazon.com/q/",cat:"coding"},
+    {name:"Blackbox AI",url:"https://blackbox.ai",cat:"coding"},
+    {name:"You.com",url:"https://you.com",cat:"search"},
+    {name:"Andi",url:"https://andi.ai",cat:"search"},
+    {name:"Phind",url:"https://www.phind.com",cat:"search"},
+    {name:"Colossyan",url:"https://colossyan.com",cat:"avatar"},
+    {name:"Yepic",url:"https://yepic.ai",cat:"avatar"},
+    {name:"Plus AI",url:"https://plusai.com",cat:"slides"},
+    {name:"Pitch",url:"https://pitch.com",cat:"slides"},
+    {name:"Slidebean",url:"https://slidebean.com",cat:"slides"},
+    {name:"Deckset",url:"https://decksetapp.com",cat:"slides"},
+    {name:"Mem",url:"https://mem.ai",cat:"tools"},
+    {name:"Notion AI",url:"https://www.notion.so",cat:"tools"},
+    {name:"Craft",url:"https://craft.do",cat:"tools"},
+    {name:"Gong",url:"https://gong.io",cat:"tools"},
+    {name:"HubSpot AI",url:"https://www.hubspot.com/ai",cat:"marketing"},
+    {name:"AdCreative AI",url:"https://adcreative.ai",cat:"marketing"},
+    {name:"MarketMuse",url:"https://marketmuse.com",cat:"marketing"},
+    {name:"Surfer SEO",url:"https://surferseo.com",cat:"marketing"},
+    {name:"Frase",url:"https://frase.io",cat:"marketing"},
+    {name:"SEMrush AI",url:"https://www.semrush.com/ai/",cat:"marketing"},
+    {name:"Ahrefs AI",url:"https://www.ahrefs.com/ai",cat:"marketing"},
+    {name:"DeepAI",url:"https://deepai.org",cat:"image"},
+    {name:"Prodia",url:"https://prodia.com",cat:"image"},
+    {name:"StarryAI",url:"https://starryai.com",cat:"image"},
+    {name:"PicSo",url:"https://picso.ai",cat:"image"},
+    {name:"OpenArt",url:"https://openart.ai",cat:"image"},
+    {name:"Magic Eraser",url:"https://www.magiceraser.app",cat:"image"},
+    {name:"Vectorizer AI",url:"https://vectorizer.ai",cat:"image"},
+    {name:"BgRem",url:"https://bgrem.deelvin.com",cat:"image"},
+    {name:"Azure Speech",url:"https://azure.microsoft.com/services/cognitive-services/text-to-speech",cat:"audio"},
+    {name:"Google Cloud TTS",url:"https://cloud.google.com/text-to-speech",cat:"audio"},
+    {name:"Soundful",url:"https://soundful.com",cat:"music"},
+    {name:"Riffusion",url:"https://riffusion.com",cat:"music"},
+    {name:"Pinecone",url:"https://www.pinecone.io",cat:"api"},
+    {name:"Weaviate",url:"https://weaviate.io",cat:"api"},
+    {name:"Chroma",url:"https://www.trychroma.com",cat:"api"},
+    {name:"Modal",url:"https://modal.com",cat:"api"},
+    {name:"MiniMax",url:"https://www.minimax.ai",cat:"chatbot"},
+    {name:"Moonshot",url:"https://www.moonshot.ai",cat:"chatbot"},
+    {name:"Inflection",url:"https://inflection.ai",cat:"chatbot"},
+    {name:"Stability AI",url:"https://stability.ai",cat:"image"},
+    {name:"Grok",url:"https://x.ai/grok",cat:"chatbot"},
+    {name:"Ideogram",url:"https://ideogram.ai",cat:"image"},
+    {name:"Recraft",url:"https://www.recraft.ai",cat:"image"},
+    {name:"Krea AI",url:"https://www.krea.ai",cat:"image"},
+    {name:"Magnific",url:"https://magnific.ai",cat:"image"},
+    {name:"WeVideo",url:"https://www.wevideo.com",cat:"video"},
+    {name:"Wistia",url:"https://wistia.com",cat:"video"},
+    {name:"Vimeo",url:"https://vimeo.com",cat:"video"},
+    ];
+
+    const categories = [{id:"all",name:"All"},{id:"video",name:"Video"},{id:"image",name:"Images"},{id:"avatar",name:"Avatars"},{id:"audio",name:"Audio"},{id:"music",name:"Music"},{id:"chatbot",name:"Chat"},{id:"coding",name:"Code"},{id:"writing",name:"Write"},{id:"search",name:"Search"},{id:"marketing",name:"Marketing"},{id:"api",name:"APIs"},{id:"tools",name:"Tools"}];
+    let active="all",searchQ="";
+    function getInit(n){return n.split(/[- ]/).map(w=>w[0]).join('').substring(0,2).toUpperCase();}
+    function rc(){document.getElementById('categories').innerHTML=categories.map(function(c){return '<button onclick="setCat(\''+c.id+'\')" class="category-btn px-4 py-1.5 rounded-full whitespace-nowrap">'+c.name+'</button>';}).join('');}
+    function setCat(c){active=c;rc();filterTools();}
+    function filterTools(){searchQ=document.getElementById('search').value.toLowerCase();let f=tools;if(active!=="all")f=f.filter(function(t){return t.cat===active;});if(searchQ)f=f.filter(function(t){return t.name.toLowerCase().includes(searchQ);});render(f);}
+    function render(f){var g=document.getElementById('tools-grid');if(!f.length){g.innerHTML='<div class="col-span-full text-center py-12 text-zinc-500">No tools found</div>';return;}g.innerHTML=f.map(function(t){return '<a href="'+t.url+'" target="_blank" class="tool-card block rounded-xl p-3"><div class="flex items-center gap-3"><div class="logo-container">'+getInit(t.name)+'</div><div class="flex-1 min-w-0"><div class="flex items-center justify-between"><h3 class="font-medium text-sm truncate text-white">'+t.name+'</h3><span class="text-[10px] bg-green-500/20 text-green-400 px-1.5 py-0.5 rounded">FREE</span></div></div></div></a>';}).join('');document.getElementById('tool-count').textContent=f.length;}
+    rc();filterTools();
+    </script>
+</body>
+</html>
